@@ -1,0 +1,400 @@
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>The Scoop - Ice Cream Shop</title>  
+    <style>  
+        /* Global Styles */  
+        body {  
+            font-family: 'Arial', sans-serif;  
+            margin: 0;  
+            padding: 0;  
+            background-color: #f8f9fa;  
+            color: #333;  
+        }  /* Landing Page */  
+    .landing {  
+        height: 100vh;  
+        background-image: url('https://images.unsplash.com/photo-1559598467-f8b76c8155d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80'); /* Blurry ice cream shop background */  
+        background-size: cover;  
+        background-position: center;  
+        background-attachment: fixed;  
+        display: flex;  
+        justify-content: center;  
+        align-items: center;  
+        position: relative;  
+        filter: blur(1px); /* Slight blur for aesthetic */  
+    }  
+
+    .landing::before {  
+        content: '';  
+        position: absolute;  
+        top: 0;  
+        left: 0;  
+        right: 0;  
+        bottom: 0;  
+        background: rgba(255, 255, 255, 0.3); /* Overlay for readability */  
+    }  
+
+    .landing-content {  
+        position: relative;  
+        text-align: center;  
+        z-index: 1;  
+    }  
+
+    .landing h1 {  
+        font-size: 4rem;  
+        color: #fff;  
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.5);  
+        margin: 0;  
+    }  
+
+    /* Dashboard/Menu */  
+    .dashboard {  
+        padding: 50px 20px;  
+        max-width: 1200px;  
+        margin: 0 auto;  
+    }  
+
+    .dashboard h2 {  
+        text-align: center;  
+        font-size: 2.5rem;  
+        margin-bottom: 40px;  
+        color: #4a4a4a;  
+    }  
+
+    .dashboard h3 {  
+        font-size: 2rem;  
+        margin-bottom: 20px;  
+        color: #4a4a4a;  
+    }  
+
+    /* Cone Size Selector */  
+    .cone-size {  
+        text-align: center;  
+        margin-bottom: 40px;  
+    }  
+
+    .cone-size select {  
+        padding: 10px;  
+        font-size: 1rem;  
+        border-radius: 5px;  
+        border: 1px solid #ccc;  
+    }  
+
+    /* Product Grid */  
+    .products {  
+        display: grid;  
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));  
+        gap: 20px;  
+        margin-bottom: 50px;  
+    }  
+
+    .product {  
+        background: #fff;  
+        border-radius: 10px;  
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);  
+        overflow: hidden;  
+        text-align: center;  
+        transition: transform 0.3s;  
+    }  
+
+    .product:hover {  
+        transform: translateY(-5px);  
+    }  
+
+    .product img {  
+        width: 100%;  
+        height: 200px;  
+        object-fit: cover;  
+    }  
+
+    .product h3 {  
+        margin: 15px 0;  
+        font-size: 1.5rem;  
+    }  
+
+    .product p {  
+        margin: 10px 0;  
+        font-size: 1.2rem;  
+        color: #666;  
+    }  
+
+    .add-to-cart {  
+        background: #ff6b6b;  
+        color: #fff;  
+        border: none;  
+        padding: 10px 20px;  
+        border-radius: 5px;  
+        cursor: pointer;  
+        font-size: 1rem;  
+        margin-bottom: 15px;  
+        transition: background 0.3s;  
+    }  
+
+    .add-to-cart:hover {  
+        background: #ff5252;  
+    }  
+
+    /* Cart */  
+    .cart {  
+        background: #fff;  
+        padding: 20px;  
+        border-radius: 10px;  
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);  
+        margin-top: 20px;  
+    }  
+
+    .cart h3 {  
+        margin-bottom: 20px;  
+    }  
+
+    .cart-item {  
+        display: flex;  
+        justify-content: space-between;  
+        margin-bottom: 10px;  
+    }  
+
+    .total {  
+        font-weight: bold;  
+        margin-top: 20px;  
+    }  
+
+    /* Payment */  
+    .payment {  
+        background: #fff;  
+        padding: 20px;  
+        border-radius: 10px;  
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);  
+        margin-top: 20px;  
+        text-align: center;  
+    }  
+
+    .payment select {  
+        padding: 10px;  
+        font-size: 1rem;  
+        border-radius: 5px;  
+        border: 1px solid #ccc;  
+        margin-bottom: 20px;  
+    }  
+
+    .payment input {  
+        padding: 10px;  
+        font-size: 1rem;  
+        border-radius: 5px;  
+        border: 1px solid #ccc;  
+        margin-bottom: 20px;  
+        display: none;  
+    }  
+
+    .checkout-btn {  
+        background: #4caf50;  
+        color: #fff;  
+        border: none;  
+        padding: 15px 30px;  
+        border-radius: 5px;  
+        cursor: pointer;  
+        font-size: 1.2rem;  
+        transition: background 0.3s;  
+    }  
+
+    .checkout-btn:hover {  
+        background: #45a049;  
+    }  
+</style>
+
+</head>  
+<body>  
+    <!-- Landing Page -->  
+    <section class="landing">  
+        <div class="landing-content">  
+            <h1>The Scoop</h1>  
+        </div>  
+    </section>  <!-- Dashboard/Menu -->  
+<section class="dashboard">  
+    <h2>Our Menu</h2>  
+
+    <!-- Cone Size Selector -->  
+    <div class="cone-size">  
+        <h3>Choose Cone Size</h3>  
+        <select id="cone-size">  
+            <option value="25">Small - ₱25</option>  
+            <option value="50" selected>Medium - ₱50</option>  
+            <option value="75">Large - ₱75</option>  
+        </select>  
+    </div>  
+
+    <!-- Ice Cream Flavors -->  
+    <h3>Ice Cream Flavors</h3>  
+    <div class="products" id="flavors">  
+        <div class="product">  
+            <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Ube Ice Cream">  
+            <h3>Ube Ice Cream</h3>  
+            <p>₱225</p>  
+            <button class="add-to-cart" onclick="addToCart('Ube Ice Cream', 225)">Add to Cart</button>  
+        </div>  
+        <div class="product">  
+            <img src="https://images.unsplash.com/photo-1567206563064-6f60f40a2b57?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Salted Caramel">  
+            <h3>Salted Caramel</h3>  
+            <p>₱200</p>  
+            <button class="add-to-cart" onclick="addToCart('Salted Caramel', 200)">Add to Cart</button>  
+        </div>  
+        <div class="product">  
+            <img src="https://images.unsplash.com/photo-1559598467-f8b76c8155d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Rocky Road">  
+            <h3>Rocky Road</h3>  
+            <p>₱212.50</p>  
+            <button class="add-to-cart" onclick="addToCart('Rocky Road', 212.50)">Add to Cart</button>  
+        </div>  
+        <div class="product">  
+            <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Cookies and Cream">  
+            <h3>Cookies and Cream</h3>  
+            <p>₱200</p>  
+            <button class="add-to-cart" onclick="addToCart('Cookies and Cream', 200)">Add to Cart</button>  
+        </div>  
+        <div class="product">  
+            <img src="https://images.unsplash.com/photo-1559598467-f8b76c8155d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Matcha">  
+            <h3>Matcha</h3>  
+            <p>₱237.50</p>  
+            <button class="add-to-cart" onclick="addToCart('Matcha', 237.50)">Add to Cart</button>  
+        </div>  
+        <div class="product">  
+            <img src="https://images.unsplash.com/photo-1567206563064-6f60f40a2b57?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Choco Mint">  
+            <h3>Choco Mint</h3>  
+            <p>₱200</p>  
+            <button class="add-to-cart" onclick="addToCart('Choco Mint', 200)">Add to Cart</button>  
+        </div>  
+        <div class="product">  
+            <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Vanilla">  
+            <h3>Vanilla</h3>  
+            <p>₱175</p>  
+            <button class="add-to-cart" onclick="addToCart('Vanilla', 175)">Add to Cart</button>  
+        </div>  
+        <div class="product">  
+            <img src="https://images.unsplash.com/photo-1559598467-f8b76c8155d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Strawberry">  
+            <h3>Strawberry</h3>  
+            <p>₱200</p>  
+            <button class="add-to-cart" onclick="addToCart('Strawberry', 200)">Add to Cart</button>  
+        </div>  
+        <div class="product">  
+            <img src="https://images.unsplash.com/photo-1567206563064-6f60f40a2b57?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Dark Chocolate">  
+            <h3>Dark Chocolate</h3>  
+            <p>₱212.50</p>  
+            <button class="add-to-cart" onclick="addToCart('Dark Chocolate', 212.50)">Add to Cart</button>  
+        </div>  
+        <div class="product">  
+            <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Cotton Candy">  
+            <h3>Cotton Candy</h3>  
+            <p>₱225</p>  
+            <button class="add-to-cart" onclick="addToCart('Cotton Candy', 225)">Add to Cart</button>  
+        </div>  
+    </div>  
+
+    <!-- Toppings -->  
+    <h3>Toppings</h3>  
+    <div class="products" id="toppings">  
+        <div class="product">  
+            <img src="https://images.unsplash.com/photo-1559598467-f8b76c8155d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Chocolate Syrup">  
+            <h3>Chocolate Syrup</h3>  
+            <p>₱37.50</p>  
+            <button class="add-to-cart" onclick="addToCart('Chocolate Syrup', 37.50)">Add to Cart</button>  
+        </div>  
+        <div class="product">  
+            <img src="https://images.unsplash.com/photo-1567206563064-6f60f40a2b57?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Caramel Syrup">  
+            <h3>Caramel Syrup</h3>  
+            <p>₱37.50</p>  
+            <button class="add-to-cart" onclick="addToCart('Caramel Syrup', 37.50)">Add to Cart</button>  
+        </div>  
+        <div class="product">  
+            <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Strawberry Syrup">  
+            <h3>Strawberry Syrup</h3>  
+            <p>₱37.50</p>  
+            <button class="add-to-cart" onclick="addToCart('Strawberry Syrup', 37.50)">Add to Cart</button>  
+        </div>  
+        <div class="product">  
+            <img src="https://images.unsplash.com/photo-1559598467-f8b76c8155d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Sprinkles">  
+            <h3>Sprinkles</h3>  
+            <p>₱25</p>  
+            <button class="add-to-cart" onclick="addToCart('Sprinkles', 25)">Add to Cart</button>  
+        </div>  
+        <div class="product">  
+            <img src="https://images.unsplash.com/photo-1567206563064-6f60f40a2b57?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Crushed Oreo">  
+            <h3>Crushed Oreo</h3>  
+            <p>₱37.50</p>  
+            <button class="add-to-cart" onclick="addToCart('Crushed Oreo', 37.50)">Add to Cart</button>  
+        </div>  
+    </div>  
+
+    <!-- Cart -->  
+    <div class="cart">  
+        <h3>Your Cart</h3>  
+        <div id="cart-items"></div>  
+        <div class="total">Total: ₱<span id="total">0.00</span></div>  
+    </div>  
+
+    <!-- Payment -->  
+    <div class="payment">  
+        <h3>Payment Method</h3>  
+        <select id="payment-method" onchange="togglePaymentInput()">  
+            <option value="GCash">GCash</option>  
+            <option value="GoTyme">GoTyme</option>  
+            <option value="Cash">Cash</option>  
+        </select>  
+        <input type="text" id="payment-number" placeholder="Enter your number (e.g., 09123456789)">  
+        <br>  
+        <button class="checkout-btn" onclick="checkout()">Checkout</button>  
+    </div>  
+</section>  
+
+<script>  
+    let cart = [];  
+    let total = 0;  
+
+    function addToCart(item, price) {  
+        const coneSizePrice = parseFloat(document.getElementById('cone-size').value);  
+        const fullPrice = price + coneSizePrice; // Add cone price to flavor price  
+        cart.push({ item: item + ' (Cone)', price: fullPrice });  
+        total += fullPrice;  
+        updateCart();  
+    }  
+
+    function updateCart() {  
+        const cartItems = document.getElementById('cart-items');  
+        cartItems.innerHTML = '';  
+        cart.forEach((item, index) => {  
+            const div = document.createElement('div');  
+            div.className = 'cart-item';  
+            div.innerHTML = `<span>${item.item}</span><span>₱${item.price.toFixed(2)}</span>`;  
+            cartItems.appendChild(div);  
+        });  
+        document.getElementById('total').textContent = total.toFixed(2);  
+    }  
+
+    function togglePaymentInput() {  
+        const method = document.getElementById('payment-method').value;  
+        const input = document.getElementById('payment-number');  
+        if (method === 'GCash' || method === 'GoTyme') {  
+            input.style.display = 'block';  
+        } else {  
+            input.style.display = 'none';  
+        }  
+    }  
+
+    function checkout() {  
+        const paymentMethod = document.getElementById('payment-method').value;  
+        const paymentNumber = document.getElementById('payment-number').value;  
+        if ((paymentMethod === 'GCash' || paymentMethod === 'GoTyme') && !paymentNumber) {  
+            alert('Please enter your number for ' + paymentMethod + '.');  
+            return;  
+        }  
+        alert(`Payment processed via ${paymentMethod}! Total: ₱${total.toFixed(2)}${paymentNumber ? ' (Number: ' + paymentNumber + ')' : ''}`);  
+        // Reset cart after checkout  
+        cart = [];  
+        total = 0;  
+        updateCart();  
+    }  
+
+    // Initialize input visibility  
+    togglePaymentInput();  
+</script>
+
+</body>  
+</html>
